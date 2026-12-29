@@ -1,0 +1,15 @@
+{
+  "name": "git-serve",
+  "dockerFile": "Dockerfile",
+  "settings": {
+    "go.useLanguageServer": true
+  },
+  "runArgs": [
+    "-u",
+    "vscode",
+    "--cap-add=SYS_PTRACE",
+    "--security-opt",
+    "seccomp=unconfined",
+    "-v", "${env:HOME}/.ssh:/home/vscode/.ssh:ro"
+  ]
+}
